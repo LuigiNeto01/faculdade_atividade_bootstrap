@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="pt-br" data-bs-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Byte&Fix • Assistência Tech</title>
+  <meta name="description" content="Byte&Fix — assistência técnica para computadores e celulares. Formatação, upgrade, remoção de vírus, troca de tela, recuperação de dados e planos para empresas.">
+  <meta name="keywords" content="assistência técnica, manutenção de computadores, conserto de celular, TI para empresas, suporte técnico, Ribeirão Preto">
+  <meta name="author" content="Seu Nome">
+  <!-- Open Graph (opcional) -->
+  <meta property="og:title" content="Byte&Fix • Assistência Tech">
+  <meta property="og:description" content="Suporte rápido e honesto para seu PC e smartphone.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop">
+  <meta property="og:url" content="https://example.com">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Favicon (opcional) -->
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji/assets/72x72/1f4bb.png">
+
+  <style>
+    /* ---------- Estilos rápidos para deixar a página com cara moderna ---------- */
+    :root {
+      --bf-primary: #0d6efd;
+      --bf-gradient: linear-gradient(135deg, rgba(13,110,253,.85), rgba(111,66,193,.85));
+    }
+
+    body {
+      scroll-behavior: smooth;
+    }
+
+    .navbar-brand b {
+      letter-spacing: .5px;
+    }
+
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 70vh;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: var(--bf-gradient);
+      z-index: 0;
+    }
+
+    .hero-content { z-index: 1; }
+
+    .shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+    .rounded-2xl { border-radius: 1.25rem; }
+
+    .feature-icon { font-size: 2rem; }
+
+    .whatsapp-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 1030;
+    }
+
+    .price-card:hover { transform: translateY(-6px); transition: .25s ease; }
+
+    .gallery img { object-fit: cover; height: 220px; }
+
+    .back-to-top { position: fixed; right: 20px; bottom: 86px; display: none; z-index: 1030; }
+
+    /* Melhor contraste no modo dark */
+    [data-bs-theme="dark"] .hero::before { filter: brightness(.9); }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-cpu"></i>
+        <b>Byte&Fix</b>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <!-- Botão tema -->
+        <button id="themeToggle" class="btn btn-outline-secondary btn-sm" aria-label="Alternar tema" title="Alternar tema">
+          <i class="bi bi-moon-stars" id="themeIcon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" href="#planos">Planos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero text-white">
+    <div class="container hero-content py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 text-center">
+          <h1 class="display-5 fw-bold">Assistência Tech rápida, honesta e sem enrolação</h1>
+          <p class="lead opacity-75 mt-3">Formatamos, otimizamos e salvamos seu dia. Atendimento em domicílio e planos para empresas.</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+            <a href="#contato" class="btn btn-primary btn-lg"><i class="bi bi-telegram me-2"></i>Solicitar orçamento</a>
+            <a href="#servicos" class="btn btn-outline-light btn-lg"><i class="bi bi-wrench-adjustable-circle me-2"></i>Ver serviços</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Destaques -->
+  <section class="py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4 bg-body rounded-2xl shadow-soft h-100">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-lightning-charge-fill text-warning feature-icon"></i>
+              <div>
+                <h5 class="mb-1">Atendimento no mesmo dia</h5>
+                <p class="mb-0 text-secondary">Chamou, chegamos. Suporte expresso em casos urgentes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-body rounded-2xl shadow-soft h-100">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-shield-check feature-icon text-success"></i>
+              <div>
+                <h5 class="mb-1">Orçamento transparente</h5>
+                <p class="mb-0 text-secondary">Sem surpresas. Você aprova tudo antes de qualquer serviço.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-body rounded-2xl shadow-soft h-100">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-people feature-icon text-primary"></i>
+              <div>
+                <h5 class="mb-1">Planos para empresas</h5>
+                <p class="mb-0 text-secondary">Suporte mensal com SLA, inventário e relatórios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">O que fazemos</h2>
+        <p class="text-secondary">Serviços pensados para pessoas e pequenas empresas.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-laptop"></i>
+                <h5 class="card-title mb-0">Formatação e Otimização</h5>
+              </div>
+              <p class="card-text">Windows limpinho, drivers, pacotes essenciais, backup e antivírus.</p>
+              <ul class="mb-0 small text-secondary">
+                <li>Backup de segurança</li>
+                <li>Instalação Office/LibreOffice</li>
+                <li>Entrega no mesmo dia* </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-phone"></i>
+                <h5 class="card-title mb-0">Conserto de Celular</h5>
+              </div>
+              <p class="card-text">Troca de tela, bateria, conector e diagnóstico profissional.</p>
+              <ul class="mb-0 small text-secondary">
+                <li>Peças com garantia</li>
+                <li>Película grátis em alguns reparos</li>
+                <li>Prazo médio: 2–24h</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-hdd-network"></i>
+                <h5 class="card-title mb-0">Redes & Wi‑Fi</h5>
+              </div>
+              <p class="card-text">Configuração de roteadores, repetidores, cabeamento e firewall básico.</p>
+              <ul class="mb-0 small text-secondary">
+                <li>Mapa de cobertura</li>
+                <li>Segurança WPA2/WPA3</li>
+                <li>Otimização de canais</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-bug"></i>
+                <h5 class="card-title mb-0">Remoção de Vírus</h5>
+              </div>
+              <p class="card-text">Limpeza completa com ferramentas profissionais e hardening.</p>
+              <ul class="mb-0 small text-secondary">
+                <li>Relatório pós-limpeza</li>
+                <li>Proteção ativa</li>
+                <li>Treinamento rápido</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-rocket"></i>
+                <h5 class="card-title mb-0">Upgrade de Desempenho</h5>
+              </div>
+              <p class="card-text">Troca para SSD, expansão de memória e limpeza interna.</p>
+              <ul class="mb-0 small text-secondary">
+                <li>Antes x Depois (benchmark)</li>
+                <li>Garantia de 90 dias</li>
+                <li>Peças de marcas confiáveis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-building-gear"></i>
+                <h5 class="card-title mb-0">TI para Empresas</h5>
+              </div>
+              <p class="card-text">Inventário, backup em nuvem, e suporte proativo com SLA.</p>
+              <ul class="mb-0 small text-secondary">
+                <li>Onboarding de colaboradores</li>
+                <li>Políticas de segurança</li>
+                <li>Relatórios mensais</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria/Portfolio -->
+  <section class="py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <h2 class="fw-bold">Antes & Depois</h2>
+          <p class="text-secondary mb-0">Alguns resultados recentes dos nossos serviços.</p>
+        </div>
+        <a href="#contato" class="btn btn-outline-primary btn-sm">Quero um orçamento</a>
+      </div>
+
+      <div class="row g-3 gallery">
+        <div class="col-6 col-md-4 col-lg-3">
+          <img class="w-100 rounded-3 shadow-soft" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop" alt="Montagem de PC">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img class="w-100 rounded-3 shadow-soft" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="Troca de componentes">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img class="w-100 rounded-3 shadow-soft" src="https://images.unsplash.com/photo-1555617981-dac3880eac6a?q=80&w=800&auto=format&fit=crop" alt="Rede e cabeamento">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img class="w-100 rounded-3 shadow-soft" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop" alt="Notebook aberto">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="planos" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Planos para empresas</h2>
+        <p class="text-secondary">Escolha um plano e foque no que importa: o seu negócio.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft price-card">
+            <div class="card-header bg-transparent">
+              <h5 class="mb-0">Start</h5>
+            </div>
+            <div class="card-body">
+              <h3 class="fw-bold">R$ 299<span class="fs-6 fw-normal text-secondary">/mês</span></h3>
+              <ul class="list-unstyled mt-3 mb-0">
+                <li><i class="bi bi-check2 text-success me-2"></i>4 horas de suporte</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Atendimento remoto</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Relatório trimestral</li>
+              </ul>
+            </div>
+            <div class="card-footer bg-transparent">
+              <a href="#contato" class="btn btn-outline-primary w-100">Assinar</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft border-primary border-2 price-card">
+            <div class="card-header bg-primary text-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Business</h5>
+                <span class="badge text-bg-light text-primary">Mais Popular</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="fw-bold">R$ 599<span class="fs-6 fw-normal text-secondary">/mês</span></h3>
+              <ul class="list-unstyled mt-3 mb-0">
+                <li><i class="bi bi-check2 text-success me-2"></i>10 horas de suporte</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Visita mensal</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Backup em nuvem</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Relatórios mensais</li>
+              </ul>
+            </div>
+            <div class="card-footer bg-transparent">
+              <a href="#contato" class="btn btn-primary w-100">Assinar</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-soft price-card">
+            <div class="card-header bg-transparent">
+              <h5 class="mb-0">Enterprise</h5>
+            </div>
+            <div class="card-body">
+              <h3 class="fw-bold">Sob consulta</h3>
+              <ul class="list-unstyled mt-3 mb-0">
+                <li><i class="bi bi-check2 text-success me-2"></i>SLA dedicado</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>On-site ilimitado</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Projetos e migrações</li>
+                <li><i class="bi bi-check2 text-success me-2"></i>Relatório personalizado</li>
+              </ul>
+            </div>
+            <div class="card-footer bg-transparent">
+              <a href="#contato" class="btn btn-outline-primary w-100">Falar com vendas</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos (Carousel) -->
+  <section id="depoimentos" class="py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">O que dizem de nós</h2>
+      </div>
+
+      <div id="carouselDepo" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="p-4 bg-body rounded-2xl shadow-soft text-center">
+                  <p class="lead mb-1">“Resolveram meu PC lento no mesmo dia. Virei cliente!”</p>
+                  <div class="small text-secondary">— Ana Pereira, MEI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="p-4 bg-body rounded-2xl shadow-soft text-center">
+                  <p class="lead mb-1">“Suporte claro e preço justo. Recomendo para pequenas empresas.”</p>
+                  <div class="small text-secondary">— Rodrigo Costa, Loja de Roupas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="p-4 bg-body rounded-2xl shadow-soft text-center">
+                  <p class="lead mb-1">“Organizaram nosso backup e rede. Parceria que deu paz.”</p>
+                  <div class="small text-secondary">— Paola Lima, Estúdio Criativo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselDepo" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselDepo" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-3">Perguntas frequentes</h2>
+          <div class="accordion" id="faq">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+                  Quanto tempo leva a formatação?
+                </button>
+              </h2>
+              <div id="a1" class="accordion-collapse collapse show" aria-labelledby="q1" data-bs-parent="#faq">
+                <div class="accordion-body">Em média 3–5 horas, dependendo de backups e atualizações.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                  Oferecem retirada e entrega?
+                </button>
+              </h2>
+              <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faq">
+                <div class="accordion-body">Sim, consulte disponibilidade no seu bairro e taxa de deslocamento.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+                  Emitimos nota fiscal?
+                </button>
+              </h2>
+              <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#faq">
+                <div class="accordion-body">Sim, para pessoa física e jurídica.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA lateral -->
+        <div class="col-lg-6">
+          <div class="p-4 bg-body-tertiary rounded-2xl shadow-soft">
+            <h4 class="fw-bold">Precisa de ajuda agora?</h4>
+            <p class="mb-4 text-secondary">Fale com a gente pelo WhatsApp e receba um diagnóstico rápido.</p>
+            <a class="btn btn-success" target="_blank" href="https://wa.me/5511999999999?text=Ol%C3%A1%20Byte%26Fix,%20preciso%20de%20ajuda%20com...">
+              <i class="bi bi-whatsapp me-2"></i>Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2 class="fw-bold">Fale conosco</h2>
+          <p class="text-secondary">Preencha o formulário e retornamos em até 1 dia útil.</p>
+          <form class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nome" class="form-label">Nome</label>
+                <input type="text" class="form-control" id="nome" required>
+                <div class="invalid-feedback">Informe seu nome.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" class="form-control" id="email" required>
+                <div class="invalid-feedback">Informe um e-mail válido.</div>
+              </div>
+              <div class="col-12">
+                <label for="assunto" class="form-label">Assunto</label>
+                <input type="text" class="form-control" id="assunto" placeholder="Ex.: Orçamento de upgrade" required>
+                <div class="invalid-feedback">Informe o assunto.</div>
+              </div>
+              <div class="col-12">
+                <label for="mensagem" class="form-label">Mensagem</label>
+                <textarea class="form-control" id="mensagem" rows="4" required></textarea>
+                <div class="invalid-feedback">Descreva sua necessidade.</div>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary" type="submit">
+                  <i class="bi bi-send me-2"></i>Enviar mensagem
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Toast de sucesso -->
+          <div class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1080">
+            <div id="toastSucesso" class="toast align-items-center text-bg-success border-0" role="status" aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body">
+                  Mensagem enviada! Logo entraremos em contato.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="p-4 bg-body rounded-2xl shadow-soft h-100">
+            <h5 class="fw-bold">Onde estamos</h5>
+            <p class="mb-1">Av. Exemplo, 123 — Centro, Ribeirão Preto/SP</p>
+            <p class="text-secondary">Seg–Sex 9h–18h • Sáb 9h–13h</p>
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+              <iframe title="Mapa" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.210274928247!2d-47.808!3d-21.177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDEwJzM3LjIiUyA0N8KwNDgnMjguOCJX!5e0!3m2!1spt-BR!2sbr!4v1689876543210"></iframe>
+            </div>
+            <div class="mt-3 d-flex gap-3">
+              <a class="link-body-emphasis" href="mailto:contato@bytefix.com"><i class="bi bi-envelope"></i> contato@bytefix.com</a>
+              <span class="text-secondary">•</span>
+              <a class="link-body-emphasis" href="tel:+5516999999999"><i class="bi bi-telephone"></i> (16) 99999-9999</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <div class="small">© <span id="ano"></span> Byte&Fix • Assistência Tech</div>
+      <ul class="nav small">
+        <li class="nav-item"><a class="nav-link link-secondary" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link link-secondary" href="#contato">Contato</a></li>
+        <li class="nav-item"><a class="nav-link link-secondary" href="#">Política de Privacidade</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Botões flutuantes -->
+  <a class="btn btn-success rounded-circle whatsapp-fab shadow" target="_blank" href="https://wa.me/5511999999999" aria-label="Abrir WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+  <button id="backTop" class="btn btn-primary rounded-circle back-to-top" aria-label="Voltar ao topo">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap Bundle + JS próprio -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Tema (claro/escuro) com persistência ----------
+    (function() {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('bf-theme');
+      if (saved) root.setAttribute('data-bs-theme', saved);
+      const btn = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      function syncIcon() {
+        icon.className = (root.getAttribute('data-bs-theme') === 'dark') ? 'bi bi-brightness-high' : 'bi bi-moon-stars';
+      }
+      btn?.addEventListener('click', () => {
+        const current = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-bs-theme', current);
+        localStorage.setItem('bf-theme', current);
+        syncIcon();
+      });
+      syncIcon();
+    })();
+
+    // ---------- Validação do formulário + toast de sucesso (simulado) ----------
+    (() => {
+      const form = document.querySelector('.needs-validation');
+      const toastEl = document.getElementById('toastSucesso');
+      const toast = toastEl ? new bootstrap.Toast(toastEl) : null;
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          event.stopPropagation();
+        } else {
+          toast?.show();
+          form.reset();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    })();
+
+    // ---------- Ano automático no rodapé ----------
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // ---------- Voltar ao topo ----------
+    (function(){
+      const btn = document.getElementById('backTop');
+      window.addEventListener('scroll', () => {
+        btn.style.display = window.scrollY > 400 ? 'inline-flex' : 'none';
+      });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
